@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Beautiful Princess - Happy Monthsary</title>
+    <!-- Google Fonts for premium elegant styling -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Sacramento&display=swap" rel="stylesheet">
+    <!-- FontAwesome for romantic icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Heart canvas backdrop for beautiful floating heart elements -->
+    <canvas id="heartCanvas"></canvas>
+
+    <!-- Music Player Controller Floating Widget -->
+    <div class="music-widget" id="musicWidget">
+        <div class="music-notes">
+            <i class="fa-solid fa-music note-1"></i>
+            <i class="fa-solid fa-music note-2"></i>
+        </div>
+        <button type="button" class="music-btn" id="musicBtn" aria-label="Play romantic music">
+            <i class="fa-solid fa-heart beat-icon"></i>
+        </button>
+        <span class="music-tooltip">Play Our Song</span>
+        <!-- Hidden YouTube Player Container -->
+        <div id="youtubePlayer" style="position: absolute; bottom: 0; right: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden;"></div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <main class="main-wrapper">
+
+        <!-- 1. HERO HEADER SECTION -->
+        <section class="hero-section" id="hero">
+            <div class="glass-container hero-card">
+                <div class="sparkles-container">
+                    <span class="sparkle small animate-sparkle-1">✨</span>
+                    <span class="sparkle large animate-sparkle-2">✨</span>
+                </div>
+                <h1 class="romantic-title">Happy 1st Monthsary, <br><span class="handwritten-highlight">My Beautiful Princess </span></h1>
+                <div class="love-badge">
+                    <i class="fa-solid fa-heart badge-heart"></i>
+                    <span>Forever & Always</span>
+                </div>
+                <p class="hero-paragraph">
+                    Every single day with you is a beautiful page in my favorite love story. You make my world infinitely brighter, warmer, and sweeter. Here is a little digital treasure box of my love, dedicated entirely to you.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#journey" class="primary-btn scroll-trigger">
+                        <span>Step Into Our Story</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="bounce-arrow">
+                <a href="#journey" class="scroll-trigger"><i class="fa-solid fa-arrow-down"></i></a>
+            </div>
+        </section>
+
+        <!-- 2. LOVE DURATION & COUNTDOWN SECTION -->
+        <section class="section-container" id="journey">
+            <h2 class="section-title"><i class="fa-solid fa-hourglass-half title-icon"></i>Our Love in Numbers</h2>
+            <p class="section-subtitle">Counting every sweet second of our journey together</p>
+
+            <div class="time-grid">
+                <!-- Days together card -->
+                <div class="glass-card time-card" id="loveCounterCard">
+                    <h3 class="time-card-title">Days We've Loved Each Other</h3>
+                    <div class="counter-display">
+                        <span class="counter-number animate-pulse" id="daysCount">000</span>
+                        <span class="counter-label">Days Of pure Happiness</span>
+                    </div>
+                    <p class="card-detail-text">and counting every moment...</p>
+                </div>
+
+                <!-- Precise live timer card -->
+                <div class="glass-card time-card precise-timer-card">
+                    <h3 class="time-card-title">The Exact Sweet Details</h3>
+                    <div class="detailed-timer-grid">
+                        <div class="detailed-timer-unit">
+                            <span class="detail-number" id="detailYears">0</span>
+                            <span class="detail-label">Years</span>
+                        </div>
+                        <div class="detailed-timer-unit">
+                            <span class="detail-number" id="detailMonths">0</span>
+                            <span class="detail-label">Months</span>
+                        </div>
+                        <div class="detailed-timer-unit">
+                            <span class="detail-number" id="detailDays">0</span>
+                            <span class="detail-label">Days</span>
+                        </div>
+                    </div>
+                    <div class="live-clock-wrapper">
+                        <div class="live-clock-unit">
+                            <span id="liveHours">00</span>
+                            <span class="clock-label">Hrs</span>
+                        </div>
+                        <span class="clock-colon">:</span>
+                        <div class="live-clock-unit">
+                            <span id="liveMinutes">00</span>
+                            <span class="clock-label">Min</span>
+                        </div>
+                        <span class="clock-colon">:</span>
+                        <div class="live-clock-unit">
+                            <span id="liveSeconds">00</span>
+                            <span class="clock-label">Sec</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Next monthsary countdown card -->
+                <div class="glass-card time-card countdown-card">
+                    <h3 class="time-card-title">Countdown to Next Monthsary</h3>
+                    <div class="countdown-display">
+                        <div class="countdown-circle">
+                            <svg class="progress-ring" width="120" height="120">
+                                <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="transparent" r="50" cx="60" cy="60"/>
+                                <circle class="progress-ring__circle" id="countdownProgressRing" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" fill="transparent" r="50" cx="60" cy="60"/>
+                            </svg>
+                            <div class="circle-content">
+                                <span class="circle-number" id="daysLeft">00</span>
+                                <span class="circle-label">Days Left</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="countdown-quote" id="countdownQuote">"Every day closer to celebrating us again."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. INTERACTIVE POLAROID GALLERY SECTION -->
+        <section class="section-container" id="gallery">
+            <h2 class="section-title"><i class="fa-solid fa-camera-retro title-icon"></i>Your beautiful picture.</h2>
+            <p class="section-subtitle">Every photo of you is my favorite masterpiece. Click on any photo to read a special note.</p>
+
+            <div class="polaroid-grid">
+                <!-- Polaroid 1 -->
+                <div class="polaroid-card animate-tilt-left" data-index="1">
+                    <div class="tape-sticker top-center"></div>
+                    <div class="polaroid-img-wrapper">
+                        <img src="assets/images/gf1.jpg" alt="My Beautiful Girlfriend (Hoodie Close Up)">
+                    </div>
+                    <div class="polaroid-caption">
+                        <span class="caption-text">Sweetest gaze... 💖</span>
+                    </div>
+                </div>
+
+                <!-- Polaroid 2 -->
+                <div class="polaroid-card animate-tilt-right" data-index="2">
+                    <div class="tape-sticker top-left"></div>
+                    <div class="polaroid-img-wrapper">
+                        <img src="assets/images/gf2.jpg" alt="My Beautiful Girlfriend (Hoodie Warm Glance)">
+                    </div>
+                    <div class="polaroid-caption">
+                        <span class="caption-text">That perfect smile ✨</span>
+                    </div>
+                </div>
+
+                <!-- Polaroid 3 -->
+                <div class="polaroid-card animate-tilt-left" data-index="3">
+                    <div class="tape-sticker top-right"></div>
+                    <div class="polaroid-img-wrapper">
+                        <img src="assets/images/gf3.jpg" alt="My Beautiful Girlfriend (Sunlit Outdoors)">
+                    </div>
+                    <div class="polaroid-caption">
+                        <span class="caption-text">Sun-kissed angel ☀️</span>
+                    </div>
+                </div>
+
+                <!-- Polaroid 4 -->
+                <div class="polaroid-card animate-tilt-right" data-index="4">
+                    <div class="tape-sticker top-center"></div>
+                    <div class="polaroid-img-wrapper">
+                        <img src="assets/images/gf4.jpg" alt="My Beautiful Girlfriend (Palm Branch Backdrop)">
+                    </div>
+                    <div class="polaroid-caption">
+                        <span class="caption-text">Prettiest girl alive 🌴</span>
+                    </div>
+                </div>
+
+                <!-- Polaroid 5 -->
+                <div class="polaroid-card animate-tilt-left" data-index="5">
+                    <div class="tape-sticker top-left"></div>
+                    <div class="polaroid-img-wrapper">
+                        <img src="assets/images/gf5.jpg" alt="My Beautiful Girlfriend (Close-Up Smile)">
+                    </div>
+                    <div class="polaroid-caption">
+                        <span class="caption-text">My heart skips a beat... 🥰</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Polaroid Detail Overlay / Modal -->
+            <div class="modal-overlay" id="galleryModal">
+                <div class="modal-content glass-card">
+                    <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close image detail">&times;</button>
+                    <div class="modal-body-layout">
+                        <div class="modal-polaroid-frame">
+                            <img src="" alt="Selected Photo" class="modal-image" id="modalImg">
+                            <div class="modal-caption-bar" id="modalCaption">Caption</div>
+                        </div>
+                        <div class="modal-narrative-panel">
+                            <div class="love-badge-small">
+                                <i class="fa-solid fa-heart"></i>
+                                <span>Note to My Princess</span>
+                            </div>
+                            <h4 class="modal-narrative-title" id="modalTitle">Photo Title</h4>
+                            <p class="modal-narrative-text" id="modalText">Detailed sweet love letter section for the photo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LOVE LETTER ENVELOPE SECTION -->
+        <section class="section-container" id="letter">
+            <h2 class="section-title"><i class="fa-solid fa-envelope-open-text title-icon"></i>A Special Love Letter</h2>
+            <p class="section-subtitle">Written from the bottom of my heart, just for your eyes.</p>
+
+            <div class="envelope-wrapper">
+                <div class="envelope" id="envelopeContainer">
+                    <div class="envelope-flap" id="envelopeFlap"></div>
+                    <div class="envelope-pocket"></div>
+                    <div class="letter-card" id="loveLetter">
+                        <div class="letter-inner">
+                            <span class="letter-date" id="letterDate">May 24, 2026</span>
+                            <h3 class="letter-greeting">My Dearest Lovely,</h3>
+                            <div class="letter-body-content">
+                                <p>There aren't enough words in the world to describe how much you mean to me. Ever since you walked into my life, everything has felt brighter, happier, and full of purpose.</p>
+                                <p>I love the way your eyes light up when you smile, the warmth of your laughter, and the gentle, kind heart you share so freely. In your arms, I have found my safest place and my greatest home.</p>
+                                <p>Thank you for your endless patience, your unwavering support, and for simply being who you are—a pure angel. I promise to cherish you, protect you, and stand by you through every high and low that life brings.</p>
+                                <p>You are my soulmate, my best friend, and my whole world. Happy Monthsary, my beautiful love.</p>
+                            </div>
+                            <span class="letter-signature">Forever Yours, <br><span class="handwritten-sig">Your Devoted Boyfriend</span></span>
+                        </div>
+                    </div>
+                    <div class="envelope-front">
+                        <div class="wax-seal" id="waxSeal">
+                            <i class="fa-solid fa-heart seal-heart"></i>
+                        </div>
+                        <div class="envelope-hint">Click Seal to Open</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. LOVE FLIP CARDS SECTION -->
+        <section class="section-container" id="reasons">
+            <h2 class="section-title"><i class="fa-solid fa-clipboard-list title-icon"></i>Why I Love You</h2>
+            <p class="section-subtitle">Just a few of the infinite reasons my heart beats for you. Tap to flip.</p>
+
+            <div class="reasons-grid">
+                <!-- Card 1 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card">
+                            <div class="card-icon-wrapper"><i class="fa-solid fa-face-smile-beam"></i></div>
+                            <h3>Your Smile</h3>
+                            <span class="flip-hint">Tap to Flip <i class="fa-solid fa-reply"></i></span>
+                        </div>
+                        <div class="flip-card-back glass-card">
+                            <i class="fa-solid fa-quote-left quote-icon"></i>
+                            <p>Your smile literally lights up my entire world. It's the most gorgeous curve I have ever seen, and seeing it makes even my hardest days feel perfect.</p>
+                            <i class="fa-solid fa-heart card-heart"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card">
+                            <div class="card-icon-wrapper"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                            <h3>Your Heart</h3>
+                            <span class="flip-hint">Tap to Flip <i class="fa-solid fa-reply"></i></span>
+                        </div>
+                        <div class="flip-card-back glass-card">
+                            <i class="fa-solid fa-quote-left quote-icon"></i>
+                            <p>You have the kindest, most generous soul. The selfless way you care for and love everyone around you makes me fall for you deeper and deeper every single day.</p>
+                            <i class="fa-solid fa-heart card-heart"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card">
+                            <div class="card-icon-wrapper"><i class="fa-solid fa-music"></i></div>
+                            <h3>Your Laugh</h3>
+                            <span class="flip-hint">Tap to Flip <i class="fa-solid fa-reply"></i></span>
+                        </div>
+                        <div class="flip-card-back glass-card">
+                            <i class="fa-solid fa-quote-left quote-icon"></i>
+                            <p>Your laugh is my absolute favorite song in the universe. It's warm, genuine, and so contagiously sweet. Making you laugh is my life's greatest mission!</p>
+                            <i class="fa-solid fa-heart card-heart"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card">
+                            <div class="card-icon-wrapper"><i class="fa-solid fa-hands-holding"></i></div>
+                            <h3>Your Warmth</h3>
+                            <span class="flip-hint">Tap to Flip <i class="fa-solid fa-reply"></i></span>
+                        </div>
+                        <div class="flip-card-back glass-card">
+                            <i class="fa-solid fa-quote-left quote-icon"></i>
+                            <p>Holding your hand is like finding home. Your warmth melts away all my stress, worries, and anxieties, reminding me of where I truly belong.</p>
+                            <i class="fa-solid fa-heart card-heart"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card">
+                            <div class="card-icon-wrapper"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                            <h3>Your Kindness</h3>
+                            <span class="flip-hint">Tap to Flip <i class="fa-solid fa-reply"></i></span>
+                        </div>
+                        <div class="flip-card-back glass-card">
+                            <i class="fa-solid fa-quote-left quote-icon"></i>
+                            <p>Even though your income isn’t stable, you still gave me an unexpected gift. At first, I thought it was just the kind of gift friends give, because that’s what we were at the time. But when I saw the kindness deep inside you, I understood why you are so kind. That’s when I loved you even more — more than you know.
+</p>
+                            <i class="fa-solid fa-heart card-heart"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card">
+                            <div class="card-icon-wrapper"><i class="fa-solid fa-infinity"></i></div>
+                            <h3>Your Everything</h3>
+                            <span class="flip-hint">Tap to Flip <i class="fa-solid fa-reply"></i></span>
+                        </div>
+                        <div class="flip-card-back glass-card">
+                            <i class="fa-solid fa-quote-left quote-icon"></i>
+                            <p>I love you for your silly jokes, your brilliant mind, your beautiful eyes, and your flaws. I love all of you, forever, with every ounce of my heart.</p>
+                            <i class="fa-solid fa-heart card-heart"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. VIRTUAL GIFT BOX SECTION -->
+        <section class="section-container" id="gift">
+            <h2 class="section-title"><i class="fa-solid fa-gift title-icon"></i>A Special Gift Box</h2>
+            <p class="section-subtitle">Tap the box to open your digital tokens of love.</p>
+
+            <div class="gift-box-stage">
+                <!-- Interactive 3D styled Gift Box -->
+                <div class="gift-box-wrapper" id="giftBoxWrapper">
+                    <div class="gift-sparkles">
+                        <span class="gift-sparkle scale-1">✨</span>
+                        <span class="gift-sparkle scale-2">💖</span>
+                        <span class="gift-sparkle scale-3">✨</span>
+                        <span class="gift-sparkle scale-4">🌸</span>
+                    </div>
+                    <div class="gift-box" id="giftBoxElement">
+                        <div class="gift-lid"></div>
+                        <div class="gift-ribbon-v"></div>
+                        <div class="gift-ribbon-h"></div>
+                        <div class="gift-box-body"></div>
+                        <div class="gift-bow"></div>
+                    </div>
+                    <!-- Photos display inside the gift box (uploads appear here) -->
+                    <div id="giftBoxPhotos" class="gift-box-photos" aria-hidden="true"></div>
+                    <!-- Preview removed: gift box remains; clicking the box opens the memories carousel -->
+                    <span class="gift-click-hint" id="giftClickHint">Tap the Box to Open! 🎁</span>
+                </div>
+
+                <!-- Photo carousel (user uploads) -->
+                <div class="photo-carousel">
+                    <h3 class="carousel-title">Upload Your Photos 📸</h3>
+                    <div class="dropzone" id="dropzone">
+                        <p>Drag and drop your photos here or click to upload.</p>
+                        <input type="file" id="fileInput" multiple accept="image/*" />
+                        <div class="dropzone-previews" id="dropzonePreviews" aria-live="polite"></div>
+                    </div>
+                    <div class="carousel-images" id="carouselImages"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carousel Modal for gift box (shows photos, autoplay) -->
+        <div class="carousel-modal hidden" id="carouselModal">
+            <div class="carousel-content glass-card">
+                <button class="carousel-close" id="carouselClose" aria-label="Close">&times;</button>
+                <div class="carousel-view" id="carouselView"></div>
+                <div class="carousel-indicators" id="carouselIndicators"></div>
+            </div>
+        </div>
+
+        <!-- Delete confirmation modal -->
+        <div class="confirm-modal hidden" id="deleteConfirmModal">
+            <div class="confirm-card glass-card">
+                <p class="confirm-text">Are you sure you want to delete this photo?</p>
+                <div class="confirm-actions">
+                    <button id="confirmCancel" class="primary-btn secondary">Cancel</button>
+                    <button id="confirmDelete" class="primary-btn danger">Yes, I want to delete</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER SECTION -->
+        <footer class="footer-container">
+            <div class="footer-divider"></div>
+            <p class="footer-love-msg">Made with love and hearts, just for you. Happy Monthsary! 💑</p>
+            <p class="footer-copyright">&copy; 2026. Together Forever.</p>
+        </footer>
+
+    </main>
+
+    <!-- Custom Script Sheet -->
+    <script src="script.js"></script>
+</body>
+</html>
